@@ -14,7 +14,7 @@ def dashboard():
     current_projects = []
 
     for project in projects:
-        deadline = project[5]
+        deadline = project["deadline"]
 
         if deadline:
             deadline_date_raw = date.fromisoformat(deadline)
@@ -56,7 +56,7 @@ def dashboard():
     print("FILTER:", filter_type)
     if filter_type == "priority":
         current_projects.sort(
-            key=lambda item: priority_order[item["project"][4].lower()]
+            key=lambda item: priority_order[item["project"]["priority"].lower()]
         )
     elif filter_type == "urgent":
         current_projects.sort(
@@ -74,7 +74,6 @@ def dashboard():
 @app.route("/projects")
 def projects():
     projects = get_projects()
-
     return render_template("projects.html", projects=projects)
 
 @app.route("/projects/add", methods=["GET", "POST"])

@@ -5,20 +5,20 @@
 {% endblock %}
 
 {% block content %}
-<form class="project-form" method="POST" action="{{ url_for('edit_project_page', project_id=project[0]) }}">
+<form class="project-form" method="POST" action="{{ url_for('edit_project_page', project_id=project["id"]) }}">
     <label for="name">Name</label>
-    <input type="text" id="name" name="name" value="{{ project[1] }}" required>
+    <input type="text" id="name" name="name" value="{{ project["name"] }}" required>
 
     <label for="description">Description</label>
     <textarea id="description" name="description" rows="4" cols="50" 
-    placeholder="Write your Description here...">{{ project[2] }}</textarea>
+    placeholder="Write your Description here...">{{ project["description"] }}</textarea>
 
     <label for="status">Status</label>
     <select id="status" name="status" required>
         <option value="" disabled>-- Select Status --</option>
 
         <option value="Not Started"
-            {% if project[3] == "Not Started" %}selected{% endif %}>
+            {% if project["status"] == "Not Started" %}selected{% endif %}>
             Not Started
         </option>
 
@@ -44,23 +44,23 @@
         <option value="" disabled>-- Select Priority --</option>
 
         <option value="High"
-            {% if project[4] == "High" %}selected{% endif %}>
+            {% if project["priority"] == "High" %}selected{% endif %}>
             High
         </option>
 
         <option value="Medium"
-            {% if project[4] == "Medium" %}selected{% endif %}>
+            {% if project["priority"] == "Medium" %}selected{% endif %}>
             Medium
         </option>
 
         <option value="Low"
-            {% if project[4] == "Low" %}selected{% endif %}>
+            {% if project["priority"] == "Low" %}selected{% endif %}>
             Low
         </option>
     </select>
     
     <label for="deadline">Deadline</label>
-    <input type="date" id="deadline" name="deadline" value="{{ project[5] }}" required>
+    <input type="date" id="deadline" name="deadline" value="{{ project["deadline"] }}" required>
 
     <button class="confirm-button" type="submit">Edit Confirmation</button>
 

@@ -1,101 +1,60 @@
-import sqlite3
+import os
+from dotenv import load_dotenv
+from supabase import create_client
 
+load_dotenv()
 
-def create_database():
-    connection = sqlite3.connect("tracker.db")
+SUPABASE_URL = os.getenv("SUPABASE_URL")
+SUPABASE_SECRET_KEY = os.getenv("SUPABASE_SECRET_KEY")
 
-    connection.execute("""
-        CREATE TABLE IF NOT EXISTS projects (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            name TEXT NOT NULL,
-            description TEXT,
-            status TEXT NOT NULL,
-            priority TEXT NOT NULL,
-            deadline TEXT
-        )
-    """)
+supabase = create_client(
+    SUPABASE_URL,
+    SUPABASE_SECRET_KEY
+)
 
-    connection.commit()
-    connection.close()
-
+## Create Database is in Supabase
 
 def add_project(name, description, status, priority, deadline):
-    connection = sqlite3.connect("tracker.db")
-
-    connection.execute("""
-        INSERT INTO projects (name, description, status, priority, deadline)
-        VALUES (?, ?, ?, ?, ?)
-    """, (
-        name,
-        description,
-        status,
-        priority,
-        deadline
-    ))
-
-    connection.commit()
-    connection.close()
+    supabase.table("projects").insert({
+        "name": name,
+        "description": description,
+        "status": status,
+        "priority": priority,
+        "deadline": deadline
+    }).execute()
 
 def get_projects():
-    connection = sqlite3.connect("tracker.db")
-
-    cursor = connection.cursor()
-
-    cursor.execute("SELECT * FROM projects")
-
-    projects = cursor.fetchall()
-
-    connection.close()
-
-    return projects
+    response = supabase.table("projects").select("*").execute()
+    return response.data
 
 def update_project(project_id, name, description, status, priority, deadline):
-    connection = sqlite3.connect("tracker.db")
-
-    connection.execute("""
-        UPDATE projects
-        SET name = ?, description = ?, status = ?, priority = ?, deadline = ?
-        WHERE ID = ?
-    """, (
-        name,
-        description,
-        status,
-        priority,
-        deadline,
-        project_id
-    ))
-
-    connection.commit()
-    connection.close()
+    supabase.table("projects").update({
+        "name": name,
+        "description": description,
+        "status": status,
+        "priority": priority,
+        "deadline": deadline
+    }).eq("id", project_id).execute()
 
 def get_project(project_id):
-    connection = sqlite3.connect("tracker.db")
-
-    cursor = connection.cursor()
-
-    cursor.execute(
-        "SELECT * FROM projects where id = ?", 
-        (project_id,)
+    response = (
+        supabase
+        .table("projects")
+        .select("*")
+        .eq("id", project_id)
+        .single()
+        .execute()
     )
 
-    project = cursor.fetchone()
-
-    connection.close()
-
-    return project
+    return response.data
 
 def delete_project(project_id):
-    connection = sqlite3.connect("tracker.db")
+    supabase.table("projects").delete().eq(
+        "id", project_id
+    ).execute()
 
-    connection.execute("""
-        DELETE FROM projects 
-        WHERE id = ?
-    """,(
-        project_id,
-    ))
+if __name__ == "__main__":
+    delete_project(1)
 
-    connection.commit()
-    connection.close()
-
-
-create_database()
+    response = supabase.table("projects").select("*").execute()
+    print(response.data)

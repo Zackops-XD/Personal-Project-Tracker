@@ -53,23 +53,23 @@
         {% for project in projects %}
         <tr>
             <td>
-                <a class="project-name-link" href="{{ url_for('project_details', project_id=project[0]) }}">
-                    {{ project[1] }}
+                <a class="project-name-link" href="{{ url_for('project_details', project_id=project["id"]) }}">
+                    {{ project["name"] }}
                 </a>
             </td>
-            <td>{{ project[3] }}</td>
-            <td>{{ project[4] }}</td>
-            <td>{{ project[5] }}</td>
+            <td>{{ project["status"] }}</td>
+            <td>{{ project["priority"] }}</td>
+            <td>{{ project["deadline"] }}</td>
 
             <td>
                 <div class="table-actions">
-                    <a href="{{ url_for('edit_project_page', project_id=project[0]) }}"
+                    <a href="{{ url_for('edit_project_page', project_id=project["id"]) }}"
                     class="action-button">
                         Edit
                     </a>
 
                     <form method="POST"
-                        action="{{ url_for('delete_project_page', project_id=project[0]) }}"
+                        action="{{ url_for('delete_project_page', project_id=project["id"]) }}"
                         class="delete-form"
                         id="delete-form">
                         <button type="submit" class="delete-button">

@@ -32,20 +32,20 @@
     {% for item in current_projects %}
     <div class="project-card">
         <h3>
-            <a class="project-name-link" href="{{ url_for('project_details', project_id=item.project[0]) }}">
-                {{ item.project[1] }}
+            <a class="project-name-link" href="{{ url_for('project_details', project_id=item.project["id"]) }}">
+                {{ item.project["name"] }}
             </a>
         </h3> 
 
         <div class="project-info">
-            <p>Status: {{ item.project[3] }}</p>
-            <p>Priority: {{ item.project[4] }}</p>
+            <p>Status: {{ item.project["status"] }}</p>
+            <p>Priority: {{ item.project["priority"] }}</p>
             <p>Urgency: {{ item.urgency }}</p>
         </div>
 
         <div class="project-deadline">
 
-            {% if item.project[5] %}
+            {% if item.project["deadline"] %}
                 <p>Deadline: {{ item.deadline_date }}</p>
             {% endif %}
 
