@@ -52,9 +52,3 @@ def delete_project(project_id):
     supabase.table("projects").delete().eq(
         "id", project_id
     ).execute()
-
-if __name__ == "__main__":
-    delete_project(1)
-
-    response = supabase.table("projects").select("*").execute()
-    print(response.data)

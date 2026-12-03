@@ -2,7 +2,11 @@ from flask import Flask, render_template, url_for, request, redirect
 from database import get_projects, add_project, get_project, update_project, delete_project
 from datetime import date
 
-app = Flask(__name__)
+app = Flask(
+    __name__,
+    static_folder="public/static",
+    static_url_path="/static"
+    )
 
 @app.route("/")
 def dashboard():
