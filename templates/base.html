@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,25 +7,80 @@
     <title>{% block title %}Project Tracker{% endblock %}</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
+
 <body>
-    <nav>
-        <a href="{{ url_for('dashboard') }}">
-            <h1>Project Tracker</h1>
-        </a>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <a href="{{ url_for('dashboard') }}">
+                    Project Tracker
+                </a>
+            </div>
 
-        <div>
-            <a href="{{ url_for('dashboard') }}">Dashboard</a>
-            <a href="{{ url_for('projects') }}">Projects</a>
-            <a href="{{ url_for('add_project_page') }}">Add Project</a>
+            <nav class="sidebar-menu">
+                <div class="menu-section">
+                    <a href="{{ url_for('dashboard') }}" class="sidebar-link {{  'active' if request.endpoint == 'dashboard' else '' }}">
+                        Dashboard
+                    </a>
+
+                    <a href="{{ url_for('projects') }}" class="sidebar-link {{  'active' if request.endpoint == 'projects' else '' }}">
+                        Projects
+                    </a>
+
+                    <a href="#" class="sidebar-link disabled">
+                        Assignments
+                    </a>
+
+                    <a href="{{ url_for('add_project_page') }}" class="sidebar-link {{  'active' if request.endpoint == 'add_project_page' else '' }}">
+                        Add New
+                    </a>
+
+                    <a href="#" class="sidebar-link disabled">
+                        Calendar
+                    </a>
+
+                    <a href="#" class="sidebar-link disabled">
+                        Tags
+                    </a>
+                </div>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="#" class="sidebar-link disabled">
+                    Settings
+                </a>
+
+                <a href="#" class="sidebar-link disabled">
+                    Logout
+                </a>
+            </div>
+        </aside>
+
+
+        <!-- Main Application -->
+        <div class="main-container">
+            <header class="app-header">
+                <div class="header-search">
+                    <input
+                        type="search"
+                        placeholder="Search projects and assignments..."
+                    >
+                </div>
+
+                <div class="header-profile">
+                    Profile
+                </div>
+            </header>
+
+
+            <!-- Page Content -->
+            <main class="main-content">
+                {% block content %}
+                {% endblock %}
+            </main>
         </div>
-    </nav>
-
-    <main>
-        {% block content %}
-        {% endblock %}
-    </main>
-
+    </div>
     <script src="{{ url_for('static', filename='js/script.js') }}"></script>
-
 </body>
 </html>

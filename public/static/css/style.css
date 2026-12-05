@@ -11,24 +11,24 @@ body {
     color: white;
 }
 
-nav {
+.app-header nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 15px 30px;
 }
 
-nav a {
+.app-header nav a {
     text-decoration: none;
     color: white;
 }
 
-nav div {
+.app-header nav div {
     display: flex;
     gap: 20px;
 } 
 
-nav h1 {
+.app-header nav h1 {
     margin: 0;
 }
 
@@ -289,4 +289,102 @@ form {
 
 .reset-button:hover {
     background-color: #1e3a5f;
+}
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    width: 220px;
+    flex-shrink: 0;
+    background-color: #1a59d6;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: stretch;
+}
+
+.sidebar-logo {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.sidebar-logo a {
+    text-decoration: none;
+    color: white;
+}
+
+.sidebar-link {
+    text-decoration: none;
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    text-align: left;
+}
+
+.sidebar-bottom {
+    display: flex;
+    flex-direction: column;
+    margin-top: auto;
+}
+
+.sidebar-link:hover {
+    background-color: #0a3a8c;
+    transition: background-color 0.3s;
+}
+
+.sidebar-link.active {
+    background-color: #0a3a8c;
+}
+
+.menu-section {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    text-align: left;
+}
+
+.main-container {
+    flex: 1;
+    min-width: 0;
+}
+
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px;
+    align-items: center;
+}
+
+.main-content {
+    padding: 30px;
+}
+
+.app-header {
+    background-color: #071e4d;
+}
+
+.header-search input {
+    padding: 8px 12px;
+    font-size: 14px;
+    border: 1px solid #60a5fa;
+    border-radius: 5px;
+    background-color: #111827;
+    color: white;
+    width: 400px;
+}
+
+.header-search input:focus {
+    outline: none;
+    border-color: #3b82f6;
 }
