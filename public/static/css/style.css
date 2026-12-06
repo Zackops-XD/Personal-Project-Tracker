@@ -41,6 +41,8 @@ main {
     margin-bottom: 20px;
     border: 1px solid #60a5fa;
     border-radius: 8px;
+
+    box-shadow: 4px 4px 6px rgba(0, 0, 0, 0.3);
 }
 
 .project-card h3 {
@@ -299,7 +301,7 @@ form {
 .sidebar {
     display: flex;
     flex-direction: column;
-    width: 220px;
+    width: 200px;
     flex-shrink: 0;
     background-color: #1a59d6;
     padding: 20px;
@@ -362,7 +364,7 @@ form {
 .app-header {
     display: flex;
     justify-content: space-between;
-    padding: 15px;
+    padding: 20px;
     align-items: center;
 }
 
@@ -387,4 +389,116 @@ form {
 .header-search input:focus {
     outline: none;
     border-color: #3b82f6;
+}
+
+.header-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #1a59d6;
+    padding: 8px 12px;
+    border-radius: 5px;
+}
+
+.header-profile:hover {
+    cursor: pointer;
+}
+
+.dashboard-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 50px;
+}
+
+.summary-card {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border: 1px solid #60a5fa;
+    border-radius: 8px;
+    background-color: #111827;
+}
+
+.summary-card h3 {
+    margin: 10px;
+    font-size: 18px;
+}
+
+.summary-card p {
+    font-size: 20px;
+    margin: 0;
+}
+
+.upcoming-deadlines {
+    padding: 20px;
+    border: 1px solid #60a5fa;
+    border-radius: 8px;
+    background-color: #111827;
+}
+
+.deadline-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.deadline-entry {
+    display: flex;
+    padding: 15px;
+    border: 1px solid #60a5fa;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    background-color: #1a1a1a;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.deadline-info {
+    display: flex;  
+    flex-direction: column;
+    flex: 1;
+}
+
+.deadline-date {
+    width: 150px;
+}
+
+.deadline-status {
+    width: 120px;
+    justify-content: center;
+}
+
+.deadline-date, .deadline-status {
+    display: flex;
+    align-items: center;
+    width: 120px;
+    justify-content: center;
+}
+
+.deadline-entry h3,
+.deadline-entry p {
+    margin: 0;
+    padding: 5px 0;
+}
+
+.deadline-info p {
+    font-size: 14px;
+}
+
+.deadline-status span {
+    padding: 5px 10px;
+    border: 1px solid #60a5fa;
+    border-radius: 5px;
+    font-size: 14px;
+    color: rgb(255, 255, 255);
+}
+
+.deadline-entry:hover {
+    cursor: pointer;
+    background-color: #1e3a5f;
+    transition: background-color 0.3s;
 }
