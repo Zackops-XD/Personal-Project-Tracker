@@ -11,7 +11,6 @@ app = Flask(
 @app.route("/")
 def dashboard():
     projects = get_projects()
-    filter_type = request.args.get("filter", "none")
 
     today = date.today()
 
@@ -34,9 +33,7 @@ def dashboard():
             else:
                 urgency = "safe"
         else:
-            days_remaining = None
-            urgency = "no-deadline"
-            deadline_date = None
+            continue
 
         current_projects.append({
             "project": project,
@@ -45,34 +42,16 @@ def dashboard():
             "deadline_date": deadline_date
         })
 
-    urgency_order = {
-        "overdue": 0,
-        "urgent": 1,
-        "approaching": 2,
-        "safe": 3,
-        "no-deadline": 4
-    }
-    priority_order = {
-        "high": 0,
-        "medium": 1,
-        "low": 2
-    }
-    print("FILTER:", filter_type)
-    if filter_type == "priority":
-        current_projects.sort(
-            key=lambda item: priority_order[item["project"]["priority"].lower()]
-        )
-    elif filter_type == "urgent":
-        current_projects.sort(
-            key=lambda item: urgency_order[item["urgency"]]
-        )
+    current_projects.sort(
+        key=lambda x: x["days_remaining"] 
+        if x["days_remaining"] is not None else float("inf")
+    )
 
-    current_projects = current_projects[:3]
+    current_projects = current_projects[:5]
 
     return render_template(
         "dashboard.html", 
-        current_projects=current_projects,
-        filter_type=filter_type
+        current_projects=current_projects
     )
 
 @app.route("/projects")

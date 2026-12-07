@@ -446,36 +446,52 @@ form {
     margin-bottom: 15px;
 }
 
+.deadline-header a {
+    text-decoration: none;
+    color: #60a5fa;
+    font-size: 14px;
+}
+
+.upcoming-deadlines a {
+    text-decoration: none;
+    font-size: 14px;
+    border: 1px solid #60a5fa;
+    border-radius: 5px;
+    padding: 5px 10px;
+}
+
 .deadline-entry {
     display: flex;
-    padding: 15px;
+    flex-direction: row;
     border: 1px solid #60a5fa;
     border-radius: 8px;
-    margin-bottom: 10px;
+    margin-bottom: 15px;
     background-color: #1a1a1a;
     justify-content: space-between;
     align-items: center;
+    color: white;
 }
 
 .deadline-info {
     display: flex;  
     flex-direction: column;
     flex: 1;
+    padding: 10px;
 }
 
 .deadline-date {
     width: 150px;
 }
 
-.deadline-status {
+.deadline-remaining {
     width: 120px;
     justify-content: center;
 }
 
-.deadline-date, .deadline-status {
+.deadline-date, .deadline-remaining {
     display: flex;
     align-items: center;
-    width: 120px;
+    width: 170px;
     justify-content: center;
 }
 
@@ -489,7 +505,7 @@ form {
     font-size: 14px;
 }
 
-.deadline-status span {
+.deadline-remaining p {
     padding: 5px 10px;
     border: 1px solid #60a5fa;
     border-radius: 5px;

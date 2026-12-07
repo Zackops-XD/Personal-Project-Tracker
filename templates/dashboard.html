@@ -48,22 +48,32 @@
                 <a href="{{ url_for('projects') }}">View All</a>
             </div>
 
+            {% for item in current_projects %}
             <div class="deadline-list">
-                <div class="deadline-entry">
+                <a class="deadline-entry" href="{{ url_for('project_details', project_id=item.project['id']) }}">
                     <div class="deadline-info">
-                        <h3>Database Assignment</h3>
-                        <p>Assignment</p>
+                        <h3>{{ item.project["name"] }}</h3>
+                        <p>Project</p>
                     </div>
 
                     <div class="deadline-date">
-                        <p>Dec 8, 2026</p>
+                        {% if item.project["deadline"] %}
+                            <p>Deadline: {{ item.deadline_date }}</p>
+                        {% endif %}
                     </div>
 
-                    <div class="deadline-status">
-                        <span>In Progress</span>
+                    <div class="deadline-remaining">
+                        <span>
+                            {% if item.days_remaining < 0 %}
+                                <p>Overdue by {{ item.days_remaining|abs }} days</p>
+                            {% else %}
+                                <p>Due in {{ item.days_remaining }} days</p>
+                            {% endif %}
+                        </span>
                     </div>
-                </div>
+                </a>
             </div>
+            {% endfor %}
 
         </section>
     </section>
