@@ -63,11 +63,15 @@
                     </div>
 
                     <div class="deadline-remaining">
-                        <span>
-                            {% if item.days_remaining < 0 %}
-                                <p>Overdue by {{ item.days_remaining|abs }} days</p>
-                            {% else %}
+                        <span class="deadline-indicator {{ item.urgency }}">
+                            {% if item.days_remaining == 0 %}
+                                <p>Due Today</p>
+                            {% elif item.days_remaining == 1 %}
+                                <p>Due Tomorrow</p>
+                            {% elif item.days_remaining > 1 %}
                                 <p>Due in {{ item.days_remaining }} days</p>
+                            {% elif item.days_remaining < 0 %}
+                                <p>Overdue by {{ item.days_remaining|abs }} days</p>
                             {% endif %}
                         </span>
                     </div>

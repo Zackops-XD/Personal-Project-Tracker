@@ -518,3 +518,28 @@ form {
     background-color: #1e3a5f;
     transition: background-color 0.3s;
 }
+
+.deadline-indicator p {
+    padding: 5px 10px;
+    margin: 0;
+}
+.deadline-indicator.overdue p {
+    border: 1px solid #c90101;
+    border-radius: 5px;
+}
+
+.deadline-indicator.urgent p {
+    border: 1px solid #fab115;
+    border-radius: 5px;
+}
+
+.deadline-indicator.approaching p {
+    border: 1px solid #facc15;
+    border-radius: 5px;
+
+}
+
+.deadline-indicator.safe p {
+    border: 1px solid #60a5fa;
+    border-radius: 5px;
+}
