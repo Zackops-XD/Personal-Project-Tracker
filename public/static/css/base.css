@@ -1,0 +1,109 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@100..800&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+
+/* =================================
+   THEME: DARK MODE
+================================= */
+
+:root {
+    color-scheme: dark;
+
+    /* BACKGROUND PALETTE */
+    --bg-primary: #101827;
+    --bg-secondary: #243350;
+    --bg-tertiary: #182338;
+    --bg-card: #202F46;
+    --bg-blue: #33445E;
+
+    /* GOLD PALETTE */
+    --gold: #D6AD60;
+    --gold-soft: #E8D5A8;
+    --gold-champagne: #F1E5CB;
+    --gold-bronze: #A77B32;
+
+    /* BLUE PALETTE */
+    --blue-primary: #638CFF;
+    --blue-soft: #8EACFF;
+    --blue-muted: #526B91;
+
+    /* TEXT PALETTE */
+    --text-white: #F1F5F9;
+    --text-soft-white: #CBD5E1;
+    --text-muted: #A8B5C7;
+    --text-gray: #64748B;
+
+    /* BORDERS */
+    --border-primary: #33445E;
+    --border-gold: #D6AD60;
+}
+
+
+/* =================================
+   THEME: LIGHT MODE
+================================= */
+
+[data-theme="light"] {
+    color-scheme: light;
+
+    /* BACKGROUND PALETTE */
+    --bg-primary: #F7F8FA;
+    --bg-secondary: #FFFFFF;
+    --bg-tertiary: #e0dada;
+    --bg-card: #FFFFFF;
+    --bg-blue: #E8EDF5;
+
+    /* GOLD PALETTE */
+    --gold: #A77B32;
+    --gold-soft: #C49A50;
+    --gold-champagne: #F1E5CB;
+    --gold-bronze: #805C25;
+
+    /* BLUE PALETTE */
+    --blue-primary: #426FE5;
+    --blue-soft: #7191E8;
+    --blue-muted: #647B9D;
+
+    /* TEXT PALETTE */
+    --text-white: #172337;
+    --text-soft-white: #334155;
+    --text-muted: #64748B;
+    --text-gray: #94A3B8;
+
+    /* BORDERS */
+    --border-primary: #E2E5EB;
+    --border-gold: #C49A50;
+
+    /* FUNCTIONAL COLORS */
+
+    --status-overdue: #C94050;
+    --status-overdue-bg: #FCE8EB;
+
+    --status-urgent: #B86B16;
+    --status-urgent-bg: #FFF0D9;
+
+    --status-approaching: #946A22;
+    --status-approaching-bg: #F7EDD9;
+
+    --status-safe: #426FE5;
+    --status-safe-bg: #E8EEFF;
+
+    --status-completed: #21865B;
+    --status-completed-bg: #DDF3E8;
+}
+
+/* =========================
+   GLOBAL STYLES
+========================= */
+
+body {
+    margin: 0;
+    font-family: 'Sora', Arial, Helvetica, sans-serif;
+
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+}

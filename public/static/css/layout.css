@@ -1,0 +1,146 @@
+
+/* Main Application Layout */
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.main-container {
+    flex: 1;
+    min-width: 0;
+}
+
+.main-content {
+    padding: 30px;
+}
+
+main {
+    padding: 30px;
+}
+
+/* Sidebar */
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    width: 200px;
+    flex-shrink: 0;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: stretch;
+}
+
+.sidebar-logo {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.sidebar-logo a {
+    text-decoration: none;
+}
+
+.sidebar-link {
+    text-decoration: none;
+    padding: 10px;
+    border-radius: 5px;
+    text-align: left;
+}
+
+.sidebar-bottom {
+    display: flex;
+    flex-direction: column;
+    margin-top: auto;
+}
+
+.sidebar-link:hover {
+    transition: background-color 0.3s;
+}
+
+.menu-section {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    text-align: left;
+}
+
+/* Header */
+
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    align-items: center;
+}
+
+/* Header Search */
+
+.header-search input {
+    padding: 8px 12px;
+    font-size: 14px;
+    background-color: #111827;
+    color: white;
+    width: 400px;
+}
+
+.header-search input:focus {
+    outline: none;
+    border-color: var(--border-gold);
+}
+
+/* Header Profile */
+
+.header-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 5px;
+}
+
+.header-profile:hover {
+    cursor: pointer;
+}
+
+/* Layout Colors */
+
+.header-profile {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-gold);
+}
+
+.header-search {
+    border: var(--border-gold);
+}
+
+.header-search input {
+    background-color: var(--bg-card);
+}
+
+.sidebar {
+    background-color: var(--bg-secondary);
+    color: var(--text-white);
+}
+
+.sidebar-logo a {
+    color: var(--text-white);
+}
+
+.app-header {
+    background-color: var(--bg-tertiary);
+}
+
+.sidebar-link {
+    color: var(--text-white);
+}
+
+.sidebar-link.active {
+    background-color: var(--bg-tertiary);
+}

@@ -111,26 +111,67 @@ function updateProjects() {
 
 }
 
-searchInput.addEventListener("input", function() {
-    updateProjects();
-});
+if (searchInput) {
+    searchInput.addEventListener("input", function() {
+        updateProjects();
+    });
+}
 
-statusFilter.addEventListener("change", function() {
-    updateProjects();
-});
+if (statusFilter) {
+    statusFilter.addEventListener("change", function() {
+        updateProjects();
+    });
+}
 
-priorityFilter.addEventListener("change", function() {
-    updateProjects();
-})
+if (priorityFilter) {
+    priorityFilter.addEventListener("change", function() {
+        updateProjects();
+    });
+}
 
 // Reset Button
 const resetFilters = document.querySelector("#reset-filters");
 
-resetFilters.addEventListener("click", function() {
+if (resetFilters) {
+    resetFilters.addEventListener("click", function() {
+        searchInput.value = "";
+        statusFilter.value = "all";
+        priorityFilter.value = "all";
 
-    searchInput.value = "";
-    statusFilter.value = "all";
-    priorityFilter.value = "all";
+        updateProjects();
+    });
+}
 
-    updateProjects();
-});
+// Theme Change
+
+const themeToggle = document.getElementById("theme-toggle");
+
+let currentTheme = localStorage.getItem("theme") || "dark";
+
+document.documentElement.setAttribute("data-theme", currentTheme);
+
+if (themeToggle) {
+    themeToggle.addEventListener("click", function() {
+
+        currentTheme = currentTheme === "dark" ? "light" : "dark";
+
+        document.documentElement.setAttribute("data-theme", currentTheme);
+
+        localStorage.setItem("theme", currentTheme);
+    });
+}
+
+updateThemeButton();
+
+if (themeToggle) {
+    themeToggle.addEventListener("click", function() {
+
+        currentTheme = currentTheme === "dark" ? "light" : "dark";
+
+        document.documentElement.setAttribute("data-theme", currentTheme);
+
+        localStorage.setItem("theme", currentTheme);
+
+        updateThemeButton();
+    });
+}

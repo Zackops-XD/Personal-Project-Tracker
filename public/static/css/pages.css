@@ -1,0 +1,329 @@
+
+/* ==============================
+   PROJECTS PAGE
+================================ */
+
+/* Project Cards */
+
+.project-card {
+    padding: 30px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 4px 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.project-card h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+/* Project Information */
+
+.project-info {
+    display: flex;
+    gap: 20px;
+}
+
+.project-info p {
+    margin: 5px 0;
+}
+
+/* Project Deadline */
+
+.project-deadline {
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 1px solid #eee;
+}
+
+/* Project Table */
+
+.projects-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.projects-table th,
+.projects-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.projects-table th {
+    font-weight: bold;
+    background-color: #0a0e16;
+    color: #60a5fa;
+}
+
+/* Project Name Link */
+
+.project-name-link {
+    text-decoration: none;
+    color: white;
+}
+
+/* Project Details */
+
+.project-details {
+    max-width: 700px;
+}
+
+.project-details h2 {
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+.project-details-info p {
+    margin: 10px 0;
+}
+
+/* Project Filters */
+
+.project-filters {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.project-filters input,
+.project-filters select {
+    padding: 8px 12px;
+    font-size: 14px;
+    border: 1px solid #60a5fa;
+    border-radius: 5px;
+    background-color: #111827;
+    color: white;
+}
+
+.project-filters input {
+    width: 250px;
+}
+
+.project-filters input::placeholder {
+    color: #9ca3af;
+}
+
+.project-filters input:focus,
+.project-filters select:focus {
+    outline: none;
+    border-color: #93c5fd;
+}
+
+.project-filters label {
+    color: white;
+    font-weight: bold;
+}
+
+.reset-button {
+    padding: 8px 14px;
+    border: 1px solid #60a5fa;
+    border-radius: 5px;
+    background-color: #111827;
+    color: #60a5fa;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.reset-button:hover {
+    background-color: #1e3a5f;
+}
+
+/* Filter Form */
+
+.filter-form {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.filter-form select {
+    padding: 8px 12px;
+    font-size: 14px;
+    border: 1px solid #60a5fa;
+    border-radius: 5px;
+    background-color: #111827;
+    color: white;
+}
+
+.filter-form select:focus {
+    outline: none;
+    border-color: #60a5fa;
+}
+
+
+/* ==============================
+   DASHBOARD PAGE
+================================ */
+
+/* Summary Cards */
+
+.dashboard-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 50px;
+}
+
+.summary-card {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border: 1px solid;
+    border-radius: 8px;
+    box-shadow: 4px 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.summary-card h3 {
+    margin: 10px;
+    font-size: 18px;
+}
+
+.summary-card p {
+    font-size: 20px;
+    margin: 0;
+}
+
+.summary-card h3,
+.summary-card p {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Upcoming Deadlines Panel */
+
+.upcoming-deadlines {
+    padding: 20px;
+    border-radius: 8px;
+}
+
+/* Deadline Header */
+
+.deadline-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.upcoming-deadlines a {
+    text-decoration: none;
+    font-size: 14px;
+    border-radius: 5px;
+    padding: 5px 10px;
+}
+
+.upcoming-deadlines a,
+.upcoming-deadlines h3,
+.upcoming-deadlines h2,
+.upcoming-deadlines p {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Deadline Entries */
+
+.deadline-entry {
+    display: flex;
+    flex-direction: row;
+    border: 1px solid;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 4px 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.deadline-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 10px;
+}
+
+.deadline-date,
+.deadline-remaining {
+    display: flex;
+    align-items: center;
+    width: 170px;
+    justify-content: center;
+}
+
+.deadline-entry h3,
+.deadline-entry p {
+    margin: 0;
+    padding: 5px 0;
+}
+
+.deadline-info p {
+    font-size: 14px;
+}
+
+/* Deadline Remaining */
+
+.deadline-remaining p {
+    padding: 5px 10px;
+    border: 1px solid #60a5fa;
+    border-radius: 5px;
+    font-size: 14px;
+    color: rgb(255, 255, 255);
+}
+
+/* Deadline Hover */
+
+.deadline-entry:hover {
+    cursor: pointer;
+    background-color: #1e3a5f;
+    transition: background-color 0.3s;
+}
+
+/* Deadline Urgency Indicators */
+
+.deadline-indicator p {
+    padding: 5px 10px;
+    margin: 0;
+}
+
+.deadline-indicator.overdue p {
+    border: 1px solid #c90101;
+    border-radius: 5px;
+}
+
+.deadline-indicator.urgent p {
+    border: 1px solid #fab115;
+    border-radius: 5px;
+}
+
+.deadline-indicator.approaching p {
+    border: 1px solid #facc15;
+    border-radius: 5px;
+}
+
+.deadline-indicator.safe p {
+    border: 1px solid #60a5fa;
+    border-radius: 5px;
+}
+
+/* Page Cards Colors */
+
+.summary-card,
+.upcoming-deadlines,
+.project-card {
+    background-color: var(--bg-card);
+    color: var(--text-white);
+    border: 1px solid var(--gold);
+}
+
+.deadline-entry {
+    background-color: var(--bg-card);
+    color: var(--text-white);
+    border: 1px solid var(--gold);
+}
+
+.deadline-header a {
+    color: var(--text-white);
+    border: 1px solid var(--gold);
+}

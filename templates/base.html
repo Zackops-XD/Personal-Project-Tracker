@@ -5,7 +5,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Project Tracker{% endblock %}</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+        
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/layout.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/pages.css') }}">
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
 </head>
 
 <body>
@@ -43,6 +51,12 @@
                     <a href="#" class="sidebar-link disabled">
                         Tags
                     </a>
+
+                    <button id="theme-toggle" class="theme-toggle">
+                        <i class="fa-solid fa-moon theme-icon moon-icon"></i>
+                        <i class="fa-solid fa-sun theme-icon sun-icon"></i>
+                        <span class="theme-toggle-circle"></span>
+                    </button>
                 </div>
             </nav>
 

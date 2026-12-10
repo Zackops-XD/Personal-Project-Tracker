@@ -1,0 +1,174 @@
+
+/* General Forms */
+
+form {
+    margin-bottom: 20px;
+}
+
+/* Action Buttons */
+
+.action-button {
+    display: inline-block;
+    padding: 8px 14px;
+    text-decoration: none;
+    background-color: var(--accent-primary);
+    color: var(--button-text);
+    border: 1px solid var(--accent-primary);
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.action-button:hover {
+    background-color: var(--accent-secondary);
+}
+
+/* Delete Button */
+
+.delete-button {
+    font-family: 'Sora', Arial, Helvetica, sans-serif;
+    display: inline-block;
+    padding: 10px 15px;
+    text-decoration: none;
+    border: 1px solid #c90101;
+    background-color: rgb(13, 0, 88);
+    color: white;
+    border-radius: 6px;
+}
+
+.delete-button:hover {
+    background-color: #770202;
+}
+
+/* Dashboard Actions */
+
+.dashboard-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* Table Actions */
+
+.table-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+/* Delete Form */
+
+.delete-form {
+    margin: 0;
+}
+
+/* Home Button */
+
+.home-button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 8px 14px;
+    text-decoration: none;
+    border: 1px solid #60a5fa;
+    border-radius: 5px;
+    background-color: #111827;
+    color: #60a5fa;
+}
+
+.home-button:hover {
+    background-color: #1e3a5f;
+}
+
+/* Confirmation Button */
+
+.confirm-button {
+    padding: 8px 15px;
+    border: 1px solid #60a5fa;
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: #111827;
+    color: white;
+}
+
+.confirm-button:hover {
+    background-color: #1e3a5f;
+}
+
+/* Project Form Controls */
+
+.project-form {
+    max-width: 500px;
+}
+
+.project-form input,
+.project-form textarea,
+.project-form select {
+    width: 100%;
+    margin-bottom: 15px;
+    padding: 8px;
+    font-size: 14px;
+    border: 1px solid #263449;
+    border-radius: 5px;
+    background-color: #111827;
+    color: white;
+}
+
+.project-form label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* Theme Switch Button */
+.theme-toggle {
+    position: relative;
+    width: 70px;
+    height: 36px;
+    padding: 3px;
+    margin-top: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background-color: var(--bg-blue);
+    border: 1px solid var(--border-primary);
+    border-radius: 50px;
+
+    cursor: pointer;
+}
+
+.theme-icon {
+    width: 28px;
+    z-index: 1;
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.theme-toggle-circle {
+    position: absolute;
+    left: 3px;
+
+    width: 28px;
+    height: 28px;
+
+    background-color: var(--gold-soft);
+    border-radius: 50%;
+
+    transition: transform 0.3s ease;
+}
+
+[data-theme="light"] .theme-toggle-circle {
+    transform: translateX(34px);
+}
+
+/* Component     Colors */
+
+input,
+textarea,
+select {
+    background-color: var(--bg-primary);
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    border-radius: 5px;
+}
