@@ -7,83 +7,83 @@
 {% block content %}
 <h1>My Projects</h1>
 
-<div class="project-filters">
-    <input type="text" id="project-search" placeholder="Search projects...">
+<div class="project-page">
+    <div class="project-filters">
+        <input type="text" id="project-search" placeholder="Search projects...">
 
-    <p id="no-projects-message" style="display: none;">
-        No Projects Found
-    </p>
+        <p id="no-projects-message" style="display: none;">
+            No Projects Found
+        </p>
 
-    <label for="status-filter">Status</label>
+        <label for="status-filter">Status</label>
 
-    <select id="status-filter">
-        <option value="all">All</option>
-        <option value="Not Started">Not Started</option>
-        <option value="In Progress">In Progress</option>
-        <option value="Completed">Completed</option>
-        <option value="On Hold">On Hold</option>
-        <option value="Cancelled">Cancelled</option>
-    </select>
+        <select id="status-filter">
+            <option value="all">All</option>
+            <option value="Not Started">Not Started</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+            <option value="On Hold">On Hold</option>
+            <option value="Cancelled">Cancelled</option>
+        </select>
 
-    <label for="priority-filter">Priority</label>
+        <label for="priority-filter">Priority</label>
 
-    <select id="priority-filter">
-        <option value="all">All</option>
-        <option value="High">High</option>
-        <option value="Medium">Medium</option>
-        <option value="Low">Low</option>
-    </select>
+        <select id="priority-filter">
+            <option value="all">All</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+        </select>
 
-    <button type="button" id="reset-filters" class="reset-button">Reset Filters</button>
-</div>
+        <button type="button" id="reset-filters" class="reset-button">Reset Filters</button>
+    </div>
 
-<table class="projects-table">
+    <table class="projects-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Status</th>
+                <th>Priority</th>
+                <th>Deadline</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
 
-    <thead>
-        <tr>
-            <th>Name</th>
-            <th>Status</th>
-            <th>Priority</th>
-            <th>Deadline</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
-
-    <tbody>
-        {% for project in projects %}
-        <tr>
-            <td>
-                <a class="project-name-link" href="{{ url_for('project_details', project_id=project["id"]) }}">
-                    {{ project["name"] }}
-                </a>
-            </td>
-            <td>{{ project["status"] }}</td>
-            <td>{{ project["priority"] }}</td>
-            <td>{{ project["deadline"] }}</td>
-
-            <td>
-                <div class="table-actions">
-                    <a href="{{ url_for('edit_project_page', project_id=project["id"]) }}"
-                    class="action-button">
-                        Edit
+        <tbody>
+            {% for project in projects %}
+            <tr>
+                <td>
+                    <a class="project-name-link" href="{{ url_for('project_details', project_id=project["id"]) }}">
+                        {{ project["name"] }}
                     </a>
+                </td>
+                <td>{{ project["status"] }}</td>
+                <td>{{ project["priority"] }}</td>
+                <td>{{ project["deadline"] }}</td>
 
-                    <form method="POST"
-                        action="{{ url_for('delete_project_page', project_id=project["id"]) }}"
-                        class="delete-form"
-                        id="delete-form">
-                        <button type="submit" class="delete-button">
-                            Delete
-                        </button>
-                    </form>
-                </div>
-            </td>
-        </tr>
-        {% endfor %}
-    </tbody>
+                <td>
+                    <div class="table-actions">
+                        <a href="{{ url_for('edit_project_page', project_id=project["id"]) }}"
+                        class="action-button">
+                            Edit
+                        </a>
 
-</table>
+                        <form method="POST"
+                            action="{{ url_for('delete_project_page', project_id=project["id"]) }}"
+                            class="delete-form"
+                            id="delete-form">
+                            <button type="submit" class="delete-button">
+                                Delete
+                            </button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
 
-<a class="home-button" href="{{ url_for('dashboard') }}" >Back Home</a>
+    <a class="home-button" href="{{ url_for('dashboard') }}" >Back Home</a>
+</div>
 
 {% endblock %}

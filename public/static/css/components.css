@@ -11,10 +11,6 @@ form {
     display: inline-block;
     padding: 8px 14px;
     text-decoration: none;
-    background-color: var(--accent-primary);
-    color: var(--button-text);
-    border: 1px solid var(--accent-primary);
-    border-radius: 5px;
     cursor: pointer;
     font-size: 14px;
 }
@@ -30,10 +26,6 @@ form {
     display: inline-block;
     padding: 10px 15px;
     text-decoration: none;
-    border: 1px solid #c90101;
-    background-color: rgb(13, 0, 88);
-    color: white;
-    border-radius: 6px;
 }
 
 .delete-button:hover {
@@ -69,10 +61,6 @@ form {
     margin-top: 20px;
     padding: 8px 14px;
     text-decoration: none;
-    border: 1px solid #60a5fa;
-    border-radius: 5px;
-    background-color: #111827;
-    color: #60a5fa;
 }
 
 .home-button:hover {
@@ -83,11 +71,7 @@ form {
 
 .confirm-button {
     padding: 8px 15px;
-    border: 1px solid #60a5fa;
-    border-radius: 5px;
     cursor: pointer;
-    background-color: #111827;
-    color: white;
 }
 
 .confirm-button:hover {
@@ -97,7 +81,8 @@ form {
 /* Project Form Controls */
 
 .project-form {
-    max-width: 500px;
+    max-width: 900px;
+    padding: 20px;
 }
 
 .project-form input,
@@ -107,10 +92,6 @@ form {
     margin-bottom: 15px;
     padding: 8px;
     font-size: 14px;
-    border: 1px solid #263449;
-    border-radius: 5px;
-    background-color: #111827;
-    color: white;
 }
 
 .project-form label {
@@ -169,6 +150,49 @@ textarea,
 select {
     background-color: var(--bg-primary);
     color: var(--gold);
+    border: 1px solid var(--gold);
+    border-radius: 5px;
+}
+
+.home-button {
+    border: 1px solid var(--gold);
+    border-radius: 5px;
+    background-color: var(--bg-tertiary);
+    color: var(--text-white);
+}
+
+.confirm-button {
+    border: 1px solid var(--gold);
+    border-radius: 5px;
+    background-color: var(--bg-tertiary);
+    color: var(--text-white);
+}
+
+.delete-button {
+    border: 1px solid #c90101;
+    background-color: var(--bg-tertiary);
+    color: var(--text-white);
+    border-radius: 5px;
+}
+
+.action-button {
+    background-color: var(--bg-tertiary);
+    color: var(--text-white);
+    border: 1px solid var(--gold);
+    border-radius: 5px;
+}
+
+.project-form input,
+.project-form textarea,
+.project-form select {
+    border: 1px solid var(--gold);
+    border-radius: 5px;
+    background-color: var(--bg-tertiary);
+    color: var(--text-white);
+}
+
+.project-form {
+    background-color: var(--bg-secondary);
     border: 1px solid var(--gold);
     border-radius: 5px;
 }

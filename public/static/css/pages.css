@@ -53,8 +53,6 @@
 
 .projects-table th {
     font-weight: bold;
-    background-color: #0a0e16;
-    color: #60a5fa;
 }
 
 /* Project Name Link */
@@ -93,10 +91,6 @@
 .project-filters select {
     padding: 8px 12px;
     font-size: 14px;
-    border: 1px solid #60a5fa;
-    border-radius: 5px;
-    background-color: #111827;
-    color: white;
 }
 
 .project-filters input {
@@ -120,10 +114,6 @@
 
 .reset-button {
     padding: 8px 14px;
-    border: 1px solid #60a5fa;
-    border-radius: 5px;
-    background-color: #111827;
-    color: #60a5fa;
     cursor: pointer;
     font-size: 14px;
 }
@@ -307,6 +297,16 @@
     border-radius: 5px;
 }
 
+/* ==============================
+   PROJECTS PAGE NEW
+================================ */
+.project-page {
+    background-color: var(--bg-card);
+    padding: 20px;
+    border: 1px solid var(--gold);
+    border-radius: 5px;
+}
+
 /* Page Cards Colors */
 
 .summary-card,
@@ -326,4 +326,25 @@
 .deadline-header a {
     color: var(--text-white);
     border: 1px solid var(--gold);
+}
+
+.project-filters input,
+.project-filters select {
+
+    border: 1px solid var(--gold);
+    border-radius: 5px;
+    background-color: var(--bg-tertiary);
+    color: var(--text-white);
+}
+
+.reset-button {
+    border: 1px solid var(--gold);
+    border-radius: 5px;
+    background-color: var(--bg-tertiary);
+    color: var(--text-white);
+}
+
+.projects-table th {
+    background-color: var(--bg-tertiary);
+    color: var(--gold);
 }
