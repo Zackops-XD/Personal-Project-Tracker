@@ -12,6 +12,18 @@ app = Flask(
 def dashboard():
     projects = get_projects()
 
+    total_projects = len(projects)
+    in_progress = 0
+    completed = 0
+    due_soon = 0
+
+    for project in projects:
+        if project["status"] == "In Progress":
+            in_progress += 1
+
+        elif project["status"] == "Completed":
+            completed += 1
+
     today = date.today()
 
     current_projects = []
@@ -23,7 +35,10 @@ def dashboard():
             deadline_date_raw = date.fromisoformat(deadline)
             days_remaining = (deadline_date_raw - today).days
             deadline_date = deadline_date_raw.strftime("%B %d, %Y")
-            
+
+            if project["status"] != "Completed" and 0 <= days_remaining <= 7:
+                due_soon += 1
+
             if days_remaining < 0:
                 urgency = "overdue"
             elif days_remaining <= 3:
@@ -42,6 +57,8 @@ def dashboard():
             "deadline_date": deadline_date
         })
 
+
+
     current_projects.sort(
         key=lambda x: x["days_remaining"] 
         if x["days_remaining"] is not None else float("inf")
@@ -51,7 +68,11 @@ def dashboard():
 
     return render_template(
         "dashboard.html", 
-        current_projects=current_projects
+        current_projects=current_projects,
+        total_projects=total_projects,
+        in_progress=in_progress,
+        completed=completed,
+        due_soon=due_soon
     )
 
 @app.route("/projects")

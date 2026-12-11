@@ -288,17 +288,17 @@
 }
 
 .deadline-indicator.overdue p {
-    border: 1px solid #c90101;
+    border: 1px solid #000000;
     border-radius: 5px;
 }
 
 .deadline-indicator.urgent p {
-    border: 1px solid #fab115;
+    border: 1px solid #cb0606;
     border-radius: 5px;
 }
 
 .deadline-indicator.approaching p {
-    border: 1px solid #facc15;
+    border: 1px solid #ddeb17;
     border-radius: 5px;
 }
 
