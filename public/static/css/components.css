@@ -54,6 +54,44 @@ form {
     margin: 0;
 }
 
+/* Delete and Table Actions */
+.action-button,
+.delete-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.action-button {
+    background-color: var(--bg-blue);
+    color: var(--text-white);
+    border: 1px solid var(--border-primary);
+}
+
+.delete-button {
+    background-color: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border-primary);
+}
+
+.action-button:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+.delete-button:hover {
+    border-color: var(--status-overdue);
+    color: var(--status-overdue);
+    background-color: var(--status-overdue-bg);
+}
+
 /* Home Button */
 
 .home-button {

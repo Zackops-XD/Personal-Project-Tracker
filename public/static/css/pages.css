@@ -41,18 +41,120 @@
 .projects-table {
     width: 100%;
     border-collapse: collapse;
-    margin-top: 20px;
-}
-
-.projects-table th,
-.projects-table td {
-    padding: 12px;
     text-align: left;
-    border-bottom: 1px solid #ddd;
+    table-layout: fixed;
 }
 
-.projects-table th {
-    font-weight: bold;
+.projects-table th:nth-child(1),
+.projects-table td:nth-child(1) {
+    width: 30%;
+}
+
+.projects-table th:nth-child(2),
+.projects-table td:nth-child(2) {
+    width: 18%;
+}
+
+.projects-table th:nth-child(3),
+.projects-table td:nth-child(3) {
+    width: 15%;
+}
+
+.projects-table th:nth-child(4),
+.projects-table td:nth-child(4) {
+    width: 17%;
+}
+
+.projects-table th:nth-child(5),
+.projects-table td:nth-child(5) {
+    width: 20%;
+}
+
+.projects-table thead th {
+    padding: 14px 16px;
+    background-color: var(--bg-blue);
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    border-bottom: 1px solid var(--border-gold);
+}
+
+.projects-table tbody td {
+    padding: 16px;
+    color: var(--text-soft-white);
+    font-size: 14px;
+    border-bottom: 1px solid var(--border-primary);
+    vertical-align: middle;
+}
+
+.projects-table tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.projects-table tbody tr:hover {
+    background-color: var(--bg-blue);
+}
+
+/* Project Status Badge */
+.status-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-badge.not-started {
+    color: var(--text-muted);
+    background-color: var(--bg-blue);
+}
+
+.status-badge.in-progress {
+    color: var(--blue-soft);
+    background-color: var(--status-safe-bg);
+}
+
+.status-badge.completed {
+    color: var(--status-completed);
+    background-color: var(--status-completed-bg);
+}
+
+.status-badge.on-hold {
+    color: var(--status-urgent);
+    background-color: var(--status-urgent-bg);
+}
+
+.status-badge.cancelled {
+    color: var(--status-overdue);
+    background-color: var(--status-overdue-bg);
+}
+
+/* Project Priority Badge */
+.priority-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.priority-badge.high {
+    color: var(--status-overdue);
+    background-color: var(--status-overdue-bg);
+}
+
+.priority-badge.medium {
+    color: var(--status-urgent);
+    background-color: var(--status-urgent-bg);
+}
+
+.priority-badge.low {
+    color: var(--status-safe);
+    background-color: var(--status-safe-bg);
 }
 
 /* Project Name Link */
@@ -81,10 +183,10 @@
 
 .project-filters {
     display: flex;
-    align-items: center;
-    gap: 12px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
     margin-bottom: 20px;
-    flex-wrap: wrap;
 }
 
 .project-filters input,
@@ -113,7 +215,7 @@
 }
 
 .reset-button {
-    padding: 8px 14px;
+    padding: 10px 16px;
     cursor: pointer;
     font-size: 14px;
 }
@@ -121,6 +223,29 @@
 .reset-button:hover {
     background-color: #1e3a5f;
 }
+
+.project-search {
+    width: 100%;
+}
+
+.project-search input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.project-filter-controls {
+    display: flex;
+    align-items: end;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
 
 /* Filter Form */
 
@@ -144,6 +269,37 @@
     border-color: #60a5fa;
 }
 
+/* Project Container */
+
+.projects-container {
+    width: 100%;
+    margin-top: 24px;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.projects-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.projects-header h2 {
+    margin: 0;
+    font-size: 20px;
+    color: var(--text-white);
+}
+
+.project-count {
+    font-size: 13px;
+    color: var(--text-muted);
+    background-color: var(--bg-blue);
+    padding: 6px 12px;
+    border-radius: 20px;
+}
 
 /* ==============================
    DASHBOARD PAGE

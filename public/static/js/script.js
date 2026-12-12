@@ -49,7 +49,7 @@ function updateProjects() {
 
         const projectName = projectNameElement.textContent.trim();
 
-        const isStartsWith = projectName
+        const isNameMatch = projectName
             .toLowerCase()
             .startsWith(searchText.toLowerCase());
 
@@ -71,7 +71,7 @@ function updateProjects() {
         selectedPriority === "all" ||
         projectPriority === selectedPriority;
 
-        if (isStartsWith && isStatusMatch && isPriorityMatch) {
+        if (isNameMatch && isStatusMatch && isPriorityMatch) {
             hasMatches = true;
             row.style.display = "";
             projectMatches.push(row);
