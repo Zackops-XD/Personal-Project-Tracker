@@ -1,5 +1,5 @@
 from flask import Flask, render_template, url_for, request, redirect
-from database import get_projects, add_project, get_project, update_project, delete_project
+from database import get_projects, add_project, get_project, update_project, delete_project, get_checklist_items, add_checklist_item, calculate_project_progress
 from datetime import date
 
 app = Flask(
@@ -129,9 +129,15 @@ def delete_project_page(project_id):
 def project_details(project_id):
     project = get_project(project_id)
 
+    checklist_items = get_checklist_items(project_id)
+
+    progress = calculate_project_progress(project_id)
+
     return render_template(
         "project_details.html",
-        project=project
+        project=project,
+        checklist_items=checklist_items,
+        progress=progress
     )
 
 if __name__ == "__main__":

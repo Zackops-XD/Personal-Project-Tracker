@@ -13,10 +13,21 @@
     <h2>{{ project["name"] }}</h2>
 
     <div class="project-details-info">
-        <p><strong>Description:</strong> {{ project["desciption"] }}</p>
+        <p><strong>Description:</strong> {{ project["description"] }}</p>
         <p><strong>Status:</strong> {{ project["status"] }}</p>
         <p><strong>Priority:</strong> {{ project["priority"] }}</p>
         <p><strong>Deadline:</strong> {{ project["deadline"] }}</p>
+    </div>
+
+    <div class="project-progress">
+        <h3>Project Progress</h3>
+
+        <p>
+            {{ progress.completed_items }} /
+            {{ progress.total_items }} tasks completed
+        </p>
+
+        <p>{{ "%.0f"|format(progress.progress) }}%</p>
     </div>
 
     <div class="dashboard-actions">
