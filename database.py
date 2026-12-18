@@ -113,4 +113,3 @@ def calculate_project_progress(project_id):
         "completed_items": completed_items,
         "progress": progress
     }
-        

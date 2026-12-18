@@ -1,5 +1,5 @@
-from flask import Flask, render_template, url_for, request, redirect
-from database import get_projects, add_project, get_project, update_project, delete_project, get_checklist_items, add_checklist_item, calculate_project_progress
+from flask import Flask, render_template, url_for, request, redirect, jsonify
+from database import get_projects, add_project, get_project, update_project, delete_project, get_checklist_items, add_checklist_item, calculate_project_progress, update_checklist_item
 from datetime import date
 
 app = Flask(
@@ -139,6 +139,19 @@ def project_details(project_id):
         checklist_items=checklist_items,
         progress=progress
     )
+
+@app.route("/checklist/<int:item_id>", methods=["POST"])
+def update_checklist(item_id):
+    data = request.get_json()
+
+    is_completed = data.get("is_completed")
+
+    if not isinstance(is_completed, bool):
+        return jsonify({"error":  "Invalid completion value"}), 400
+
+    update_checklist_item(item_id, is_completed)
+
+    return jsonify({"success": True})
 
 if __name__ == "__main__":
     app.run(debug=True)

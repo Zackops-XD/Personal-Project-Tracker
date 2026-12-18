@@ -164,19 +164,30 @@
     color: white;
 }
 
-/* Project Details */
+/* ==============================
+   PROJECT DETAILS PAGE
+================================ */
 
 .project-details {
-    max-width: 700px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
 }
 
-.project-details h2 {
-    margin-top: 10px;
-    margin-bottom: 20px;
+.details-info p {
+    margin: 5px;
 }
 
-.project-details-info p {
-    margin: 10px 0;
+.project-progress p {
+    margin: 5px;
+}
+
+.project-checklist {
+    grid-column: 1 / -1;
+}
+
+.project-checklist input {
+    margin: 5px;
 }
 
 /* Project Filters */

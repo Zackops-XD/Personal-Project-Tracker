@@ -7,18 +7,17 @@
 {% block content %}
 
 <section class="project-details">
+    <div class="details-info">
+        <h1>{{ project["name"] }}</h1>
 
-    <h1>Project Details</h1>
-
-    <h2>{{ project["name"] }}</h2>
-
-    <div class="project-details-info">
-        <p><strong>Description:</strong> {{ project["description"] }}</p>
-        <p><strong>Status:</strong> {{ project["status"] }}</p>
-        <p><strong>Priority:</strong> {{ project["priority"] }}</p>
-        <p><strong>Deadline:</strong> {{ project["deadline"] }}</p>
+        <div class="project-details-info">
+            <p><strong>Description:</strong> {{ project["description"] }}</p>
+            <p><strong>Status:</strong> {{ project["status"] }}</p>
+            <p><strong>Priority:</strong> {{ project["priority"] }}</p>
+            <p><strong>Deadline:</strong> {{ project["deadline"] }}</p>
+        </div>
     </div>
-
+    
     <div class="project-progress">
         <h3>Project Progress</h3>
 
@@ -28,6 +27,19 @@
         </p>
 
         <p>{{ "%.0f"|format(progress.progress) }}%</p>
+    </div>
+
+    <div class="project-checklist">
+        <h3>Checklist Items</h3>
+        {% for item in checklist_items %}
+            <input
+                type="checkbox"
+                class="checklist-checkbox"
+                data-item-id="{{ item['id'] }}"
+                {% if item["is_completed"] %}checked{% endif %}
+            >
+            {{ item["task_name"] }}
+        {% endfor %}
     </div>
 
     <div class="dashboard-actions">
@@ -43,5 +55,36 @@
     </div>
 
 </section>
+
+<script>
+    const checkboxes = document.querySelectorAll(".checklist-checkbox");
+
+    checkboxes.forEach(checkbox => {
+        checkbox.addEventListener("change", async function() {
+
+            const itemId = this.dataset.itemId;
+            const isCompleted = this.checked;
+
+            const response = await fetch(`/checklist/${itemId}`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    is_completed: isCompleted
+                })
+            });
+
+            if (!response.ok) {
+                const errorMessage = await response.text();
+
+                console.error("Server error:", response.status, errorMessage);
+
+                alert(`Failed! Status: ${response.status}`);
+            }
+
+        });
+    });
+</script>
 
 {% endblock %}

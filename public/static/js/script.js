@@ -175,3 +175,4 @@ if (themeToggle) {
         updateThemeButton();
     });
 }
+
