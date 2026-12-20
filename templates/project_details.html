@@ -11,7 +11,8 @@
         <h1>{{ project["name"] }}</h1>
 
         <div class="project-details-info">
-            <p><strong>Description:</strong> {{ project["description"] }}</p>
+            <strong>Description:</strong>
+            <p>{{ project["description"] }}</p>
             <p><strong>Status:</strong> {{ project["status"] }}</p>
             <p><strong>Priority:</strong> {{ project["priority"] }}</p>
             <p><strong>Deadline:</strong> {{ project["deadline"] }}</p>
@@ -27,18 +28,29 @@
         </p>
 
         <p>{{ "%.0f"|format(progress.progress) }}%</p>
+        
+        <div class="progress-bar">
+            <div class="progress-bar-fill" 
+            style="width: {{ progress.progress }}%;">
+        </div>
+        </div>
+
     </div>
 
     <div class="project-checklist">
         <h3>Checklist Items</h3>
+
         {% for item in checklist_items %}
-            <input
-                type="checkbox"
-                class="checklist-checkbox"
-                data-item-id="{{ item['id'] }}"
-                {% if item["is_completed"] %}checked{% endif %}
-            >
-            {{ item["task_name"] }}
+            <div class="checklist-item">
+                <input
+                    type="checkbox"
+                    class="checklist-checkbox"
+                    data-item-id="{{ item['id'] }}"
+                    {% if item["is_completed"] %}checked{% endif %}
+                >
+
+                <span>{{ item["task_name"] }}</span>
+            </div>
         {% endfor %}
     </div>
 
@@ -54,37 +66,124 @@
         </a>
     </div>
 
+    <div id="toast-message" class="toast-message"></div>
 </section>
 
 <script>
     const checkboxes = document.querySelectorAll(".checklist-checkbox");
+    const toastMessage = document.querySelector("#toast-message");
+
+    let pendingSave = null;
+    let navigationRequested = false;
+    let navigationUrl = null;
+
+    function showToast(message) {
+        toastMessage.textContent = message;
+        toastMessage.classList.add("show");
+
+        setTimeout(() => {
+            toastMessage.classList.remove("show");
+        }, 3500);
+    }
 
     checkboxes.forEach(checkbox => {
         checkbox.addEventListener("change", async function() {
 
             const itemId = this.dataset.itemId;
             const isCompleted = this.checked;
+            const previousState = !isCompleted;
 
-            const response = await fetch(`/checklist/${itemId}`, {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    is_completed: isCompleted
-                })
+            // Prevent another checkbox update while saving
+            checkboxes.forEach(box => {
+                box.disabled = true;
             });
 
-            if (!response.ok) {
-                const errorMessage = await response.text();
+            pendingSave = (async () => {
+                try {
+                    const response = await fetch(`/checklist/${itemId}`, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            is_completed: isCompleted
+                        })
+                    });
 
-                console.error("Server error:", response.status, errorMessage);
+                    if (!response.ok) {
+                        throw new Error(`Server error: ${response.status}`);
+                    }
 
-                alert(`Failed! Status: ${response.status}`);
+                    return true;
+
+                } catch (error) {
+                    console.error("Checklist update failed:", error);
+
+                    // Restore the checkbox
+                    this.checked = previousState;
+
+                    showToast("Failed to save checklist changes. Please try again.");
+
+                    return false;
+
+                } finally {
+                    checkboxes.forEach(box => {
+                        box.disabled = false;
+                    });
+                }
+            })();
+
+            const success = await pendingSave;
+            pendingSave = null;
+
+            // Navigate if the user requested another page
+            if (navigationRequested) {
+                if (success) {
+                    window.location.href = navigationUrl;
+                } else {
+                    navigationRequested = false;
+                    navigationUrl = null;
+                }
+
+                return;
+            }
+
+            // Reload only when the save succeeds
+            if (success) {
+                location.reload();
             }
 
         });
     });
+
+    // Protect navigation while a save is pending
+    document.querySelectorAll("a[href]").forEach(link => {
+
+        link.addEventListener("click", async function(event) {
+
+            if (!pendingSave) {
+                return;
+            }
+
+            event.preventDefault();
+
+            // Remember where the user wanted to go
+            navigationRequested = true;
+            navigationUrl = this.href;
+
+            const success = await pendingSave;
+
+            if (success) {
+                window.location.href = navigationUrl;
+            } else {
+                navigationRequested = false;
+                navigationUrl = null;
+            }
+
+        });
+
+    });
 </script>
+
 
 {% endblock %}

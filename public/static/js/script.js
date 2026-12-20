@@ -162,17 +162,3 @@ if (themeToggle) {
 }
 
 updateThemeButton();
-
-if (themeToggle) {
-    themeToggle.addEventListener("click", function() {
-
-        currentTheme = currentTheme === "dark" ? "light" : "dark";
-
-        document.documentElement.setAttribute("data-theme", currentTheme);
-
-        localStorage.setItem("theme", currentTheme);
-
-        updateThemeButton();
-    });
-}
-
