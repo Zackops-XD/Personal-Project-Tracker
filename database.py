@@ -53,11 +53,14 @@ def delete_project(project_id):
         "id", project_id
     ).execute()
 
+## Checklist Configurations
+
 def get_checklist_items(project_id):
     response = (
         supabase.table("project_checklists")
         .select("*")
         .eq("project_id", project_id)
+        .order("id", desc=False)
         .execute()
     )
     return response.data
@@ -87,6 +90,18 @@ def delete_checklist_item(item_id):
     response = (
         supabase.table("project_checklists")
         .delete()
+        .eq("id", item_id)
+        .execute()
+    )
+
+    return response.data
+
+def edit_checklist_item(item_id, task_name):
+    response = (
+        supabase.table("project_checklists")
+        .update({
+            "task_name": task_name
+        })
         .eq("id", item_id)
         .execute()
     )

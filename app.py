@@ -1,5 +1,6 @@
 from flask import Flask, render_template, url_for, request, redirect, jsonify
-from database import get_projects, add_project, get_project, update_project, delete_project, get_checklist_items, add_checklist_item, calculate_project_progress, update_checklist_item
+from database import get_projects, add_project, get_project, update_project, delete_project
+from database import get_checklist_items, add_checklist_item, calculate_project_progress, update_checklist_item, edit_checklist_item, delete_checklist_item
 from datetime import date
 
 app = Flask(
@@ -152,6 +153,42 @@ def update_checklist(item_id):
     update_checklist_item(item_id, is_completed)
 
     return jsonify({"success": True})
+
+@app.route("/projects/<int:project_id>/checklist", methods=["POST"])
+def add_checklist(project_id):
+    data = request.get_json(silent=True) or {}
+
+    task_name = data.get("task_name")
+
+    if not isinstance(task_name, str) or not task_name.strip():
+        return jsonify({"error": "Task name is required"}), 400
+
+    task_name = task_name.strip()
+
+    add_checklist_item(project_id, task_name)
+
+    return jsonify({"success": True})
+
+@app.route("/checklist/<int:item_id>/edit", methods=["POST"])
+def edit_checklist(item_id):
+    data = request.get_json(silent=True) or {}
+
+    task_name = data.get("task_name")
+
+    if not isinstance(task_name, str) or not task_name.strip():
+        return jsonify({"error": "Task name is required"}), 400
+
+    edit_checklist_item(item_id, task_name.strip())
+
+    return jsonify({"success": True})
+
+@app.route("/checklist/<int:item_id>/delete", methods=["DELETE"])
+def delete_checklist(item_id):
+
+    delete_checklist_item(item_id)
+
+    return jsonify({"success": True})
+
 
 if __name__ == "__main__":
     app.run(debug=True)

@@ -49,9 +49,75 @@
                     {% if item["is_completed"] %}checked{% endif %}
                 >
 
-                <span>{{ item["task_name"] }}</span>
+                <span class="checklist-task-name">
+                    {{ item["task_name"] }}
+                </span>
+
+                <input
+                    type="text"
+                    class="checklist-edit-input"
+                    value="{{ item['task_name'] }}"
+                    hidden
+                >
+
+                <button
+                    type="button"
+                    class="save-checklist"
+                    data-item-id="{{ item['id'] }}"
+                    hidden
+                >
+                    Save
+                </button>
+
+                <button
+                    type="button"
+                    class="cancel-checklist"
+                    hidden
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="button"
+                    class="edit-checklist"
+                    data-item-id="{{ item['id'] }}"
+                >
+                    ✏️
+                </button>
+
+                <button
+                    type="button"
+                    class="delete-checklist"
+                    data-item-id="{{ item['id'] }}"
+                >
+                    x
+                </button>
             </div>
         {% endfor %}
+
+        <button 
+            type="button" 
+            id="add-checklist-button"
+            data-project-id="{{ project['id'] }}"
+        >
+            + Add an item
+        </button>
+
+        <div id="add-checklist-form" hidden>
+            <input
+                type="text"
+                id="checklist-task-name"
+                placeholder="Enter checklist item..."
+            >
+
+            <button type="button" id="save-checklist-button">
+                Add
+            </button>
+
+            <button type="button" id="cancel-checklist-button">
+                Cancel
+            </button>
+        </div>
     </div>
 
     <div class="dashboard-actions">
@@ -183,6 +249,180 @@
         });
 
     });
+
+    // Add Checklists Button Show/Hide
+    const addButton = document.getElementById("add-checklist-button");
+    const addForm = document.getElementById("add-checklist-form");
+    const cancelButton = document.getElementById("cancel-checklist-button");
+
+    addButton.addEventListener("click", function() {
+        addForm.hidden = false;
+        addButton.hidden = true;
+    });
+
+    cancelButton.addEventListener("click", function() {
+        addForm.hidden = true;
+        addButton.hidden = false;
+    });
+
+    // Add Checklists Button Function
+    const taskInput = document.getElementById("checklist-task-name");
+    const saveButton = document.getElementById("save-checklist-button");
+
+    saveButton.addEventListener("click", async function() {
+        const taskName = taskInput.value.trim();
+        const projectId = addButton.dataset.projectId;
+
+        if (!taskName) {
+            showToast("Please enter a checklist item.");
+            return;
+        }
+
+        try {
+            const response = await fetch(`/projects/${projectId}/checklist`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    task_name: taskName
+                })
+            });
+
+            if (!response.ok) {
+                throw new Error("Failed to add checklist item.");
+            }
+
+            location.reload();
+
+        } catch (error) {
+            console.error(error);
+            showToast("Could not save checklist item.");
+        }
+    });
+
+    // Edit Checklist Name
+    const editButtons = document.querySelectorAll(".edit-checklist");
+
+    editButtons.forEach(button => {
+        button.addEventListener("click", function() {
+            const checklistItem = this.closest(".checklist-item");
+    
+            const taskName = checklistItem.querySelector(".checklist-task-name");
+            const editInput = checklistItem.querySelector(".checklist-edit-input");
+            const saveButton = checklistItem.querySelector(".save-checklist");
+            const cancelButton = checklistItem.querySelector(".cancel-checklist");
+
+            button.hidden = true;
+
+            taskName.hidden = true;
+            editInput.hidden = false;
+            saveButton.hidden = false;
+            cancelButton.hidden = false;
+
+            editInput.focus();
+        });
+    });
+
+    // Cancel Checklist Edit
+    const cancelButtons = document.querySelectorAll(".cancel-checklist");
+
+    cancelButtons.forEach(button => {
+        button.addEventListener("click", function() {
+            const checklistItem = this.closest(".checklist-item");
+
+            const taskName = checklistItem.querySelector(".checklist-task-name");
+            const editInput = checklistItem.querySelector(".checklist-edit-input");
+            const saveButton = checklistItem.querySelector(".save-checklist");
+            const editButton = checklistItem.querySelector(".edit-checklist");
+
+            editInput.value = taskName.textContent.trim();
+
+            taskName.hidden = false;
+            editInput.hidden = true;
+            saveButton.hidden = true;
+            button.hidden = true;
+            editButton.hidden = false;
+        });
+    });
+
+    // Save Checklist Edit
+    const saveButtons = document.querySelectorAll(".save-checklist");
+
+    saveButtons.forEach(button => {
+        button.addEventListener("click", async function() {
+            const checklistItem = this.closest(".checklist-item");
+
+            const taskName = checklistItem.querySelector(".checklist-task-name");
+            const editInput = checklistItem.querySelector(".checklist-edit-input");
+            const editButton = checklistItem.querySelector(".edit-checklist");
+            const cancelButton = checklistItem.querySelector(".cancel-checklist");
+
+            const itemId = this.dataset.itemId;
+            const newTaskName = editInput.value.trim();
+
+            if (!newTaskName) {
+                showToast("Task name cannot be empty.");
+                return;
+            }
+
+            try {
+                const response = await fetch(`/checklist/${itemId}/edit`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        task_name: newTaskName
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error("Failed to update checklist item.");
+                }
+
+                taskName.textContent = newTaskName;
+
+                taskName.hidden = false;
+                editInput.hidden = true;
+                button.hidden = true;
+                cancelButton.hidden = true;
+                editButton.hidden = false;
+
+            } catch (error) {
+                console.error(error);
+                showToast("Could not update checklist item.");
+            }
+        });
+    });
+
+    // Delete checklist
+    const deleteButtons = document.querySelectorAll(".delete-checklist");
+    
+    deleteButtons.forEach(button => {
+        button.addEventListener("click", async function() {
+            const itemId = this.dataset.itemId;
+
+            try {
+                const response = await fetch(`/checklist/${itemId}/delete`, {
+                    method: "DELETE"
+                });
+
+                if (!response.ok) {
+                    throw new Error("Failed to delete checklist item.");
+                }
+
+                location.reload();
+
+            } catch (error) {
+                console.error(error);
+                showToast("Could not delete checklist item.");
+            }
+        });
+    });
+        
+
+
 </script>
 
 
