@@ -33,7 +33,34 @@
 
     <label for="deadline">Deadline</label>
     <input type="date" id="deadline" name="deadline" required>
+    
+    <div id="checklist-item-container">
+        <button 
+            type="button" 
+            id="add-checklist-button"
+        >
+            + Add an item
+        </button>
+
+        <div id="add-checklist-form" class="add-checklist-controls" hidden>
+            <input
+                type="text"
+                id="checklist-task-name"
+                placeholder="Enter checklist item..."
+            >
+            
+            <button type="button" id="save-checklist-button">
+                Add
+            </button>
+            
+            <button type="button" id="cancel-checklist-button">
+                Cancel
+            </button>
+        </div>
+    </div>
 
     <button class="confirm-button" type="submit">Confirm</button>
 </form>
+
+<script src="{{ url_for('static', filename='js/add_project.js') }}"></script>
 {% endblock %}

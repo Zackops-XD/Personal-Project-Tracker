@@ -90,7 +90,17 @@ def add_project_page():
         priority = request.form["priority"]
         deadline = request.form["deadline"]
 
-        add_project(name, description, status, priority, deadline)
+        project_data = add_project(name, description, status, priority, deadline)
+
+        project_id = project_data[0]["id"]
+
+        checklist_items = request.form.getlist("checklist-items")
+
+        for item in checklist_items:
+            item = item.strip()
+
+            if item:
+                add_checklist_item(project_id, item)
 
         return redirect(url_for("projects"))
 

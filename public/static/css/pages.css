@@ -173,20 +173,21 @@
     grid-template-columns: 1fr;
     gap: 20px;
     border: 1px solid var(--gold);
-    background-color: var(--bg-tertiary);
+    background-color: var(--bg-secondary);
     border-radius: 12px;
     padding: 20px;
 }
 
 .project-progress {
-    border-top: 1px solid white;
+    border-top: 1px solid var(--border-gold);
     padding-top: 15px;
 }
 
 .project-checklist {
     display: flex;
     flex-direction: column;
-    border-top: 1px solid white;
+    gap: 8px;
+    border-top: 1px solid var(--border-gold);
     padding-top: 15px;
 }
 
@@ -194,6 +195,32 @@
     display: flex;
     flex-direction: row;
     align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 8px;
+
+    border: 1px solid var(--gold);
+    background-color: var(--bg-tertiary);
+    transition: background-color 0.2s ease;
+}
+
+.checklist-item:hover {
+    background-color: var(--bg-blue);
+}
+
+.checklist-checkbox {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+
+    accent-color: var(--gold);
+    cursor: pointer;
+}
+
+.checklist-task-name{
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 .details-info p {
@@ -226,13 +253,6 @@
     background-color: var(--gold);
     border-radius: 20px;
     transition: width 0.3s ease;
-}
-
-.checklist-checkbox {
-    width: 18px;
-    height: 18px;
-    accent-color: var(--gold);
-    cursor: pointer;
 }
 
 .toast-message {
@@ -537,6 +557,27 @@
     padding: 20px;
     border: 1px solid var(--gold);
     border-radius: 5px;
+}
+
+/* ==============================
+   Add Projects Page
+================================ */
+.project-form .add-checklist-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.project-form .add-checklist-controls input {
+    flex: 1;
+    width: auto;
+    margin-bottom: 0;
+}
+
+#checklist-item-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 
 /* Page Cards Colors */

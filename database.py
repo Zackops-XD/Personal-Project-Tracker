@@ -15,13 +15,15 @@ supabase = create_client(
 ## Create Database is in Supabase
 
 def add_project(name, description, status, priority, deadline):
-    supabase.table("projects").insert({
+    response = supabase.table("projects").insert({
         "name": name,
         "description": description,
         "status": status,
         "priority": priority,
         "deadline": deadline
     }).execute()
+
+    return response.data
 
 def get_projects():
     response = supabase.table("projects").select("*").execute()

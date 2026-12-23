@@ -5,20 +5,6 @@ form {
     margin-bottom: 20px;
 }
 
-/* Action Buttons */
-
-.action-button {
-    display: inline-block;
-    padding: 8px 14px;
-    text-decoration: none;
-    cursor: pointer;
-    font-size: 14px;
-}
-
-.action-button:hover {
-    background-color: var(--accent-secondary);
-}
-
 /* Delete Button */
 
 .delete-button {
@@ -82,6 +68,7 @@ form {
 }
 
 .action-button:hover {
+    background-color: var(--bg-secondary);
     border-color: var(--gold);
     color: var(--gold);
 }
@@ -108,6 +95,7 @@ form {
 /* Confirmation Button */
 
 .confirm-button {
+    margin-top: 20px;
     padding: 8px 15px;
     cursor: pointer;
 }
@@ -127,7 +115,6 @@ form {
 .project-form textarea,
 .project-form select {
     width: 100%;
-    margin-bottom: 15px;
     padding: 8px;
     font-size: 14px;
 }
@@ -181,6 +168,171 @@ form {
     transform: translateX(34px);
 }
 
+/* Checklist Action Buttons */
+
+.edit-checklist,
+.delete-checklist {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+
+    padding: 5px 8px;
+    border-radius: 6px;
+
+    font-size: 16px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Edit button */
+.edit-checklist {
+    color: var(--gold);
+}
+
+.edit-checklist:hover {
+    background-color: rgba(107, 159, 255, 0.15);
+}
+
+/* Delete button */
+.delete-checklist {
+    color: #ff6b6b;
+}
+
+.delete-checklist:hover {
+    background-color: rgba(255, 107, 107, 0.15);
+}
+
+.save-checklist,
+.cancel-checklist {
+    border: none;
+    border-radius: 6px;
+    padding: 7px 12px;
+
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: background-color 0.2s ease;
+}
+
+.save-checklist {
+    background-color: var(--gold);
+    color: var(--bg-primary);
+}
+
+.save-checklist:hover {
+    background-color: #e5c45a;
+}
+
+.cancel-checklist {
+    background-color: var(--bg-tertiary);
+    color: white;
+}
+
+.cancel-checklist:hover {
+    background-color: #1c4585;
+}
+
+#add-checklist-button {
+    margin-top: 10px;
+    padding: 10px;
+
+    border: 1px dashed var(--gold);
+    border-radius: 8px;
+
+    background: transparent;
+    color: var(--gold);
+
+    cursor: pointer;
+    font-size: 14px;
+
+    transition: background-color 0.2s ease;
+}
+
+#add-checklist-button:hover {
+    background-color: var(--bg-blue);
+}
+
+/* Edit Form */
+#add-checklist-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+#add-checklist-form[hidden] {
+    display: none;
+}
+
+.checklist-edit-input,
+#checklist-task-name {
+    width: 100%;
+    padding: 9px 12px;
+
+    background-color: var(--bg-primary);
+    color: white;
+
+    border: 1px solid var(--bg-blue);
+    border-radius: 6px;
+
+    font-size: 14px;
+    outline: none;
+
+    transition: border-color 0.2s ease;
+}
+
+.checklist-edit-input:focus,
+#checklist-task-name:focus {
+    border-color: var(--gold);
+}
+
+
+.save-checklist,
+#save-checklist-button {
+    padding: 8px 14px;
+
+    background-color: var(--gold);
+    color: var(--bg-primary);
+
+    border: none;
+    border-radius: 6px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.save-checklist:hover,
+#save-checklist-button:hover {
+    background-color: #e5c45a;
+}
+
+
+.cancel-checklist,
+#cancel-checklist-button {
+    padding: 8px 14px;
+
+    background-color: var(--bg-tertiary);
+    color: white;
+
+    border: 1px solid var(--bg-blue);
+    border-radius: 6px;
+
+    font-size: 13px;
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+.cancel-checklist:hover,
+#cancel-checklist-button:hover {
+    background-color: #1c4585;
+}
+
+
+
 /* Component     Colors */
 
 input,
@@ -218,11 +370,14 @@ select {
     color: var(--text-white);
     border: 1px solid var(--gold);
     border-radius: 5px;
+    font-size: 14px;
 }
 
 .project-form input,
 .project-form textarea,
 .project-form select {
+    padding: 10px;
+    margin: 3px 0 10px 0;
     border: 1px solid var(--gold);
     border-radius: 5px;
     background-color: var(--bg-tertiary);
@@ -233,4 +388,17 @@ select {
     background-color: var(--bg-secondary);
     border: 1px solid var(--gold);
     border-radius: 5px;
+}
+
+.checklist-delete-button {
+    background-color: #dc2626;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.checklist-delete-button:hover {
+    background-color: #b91c1c;
 }
